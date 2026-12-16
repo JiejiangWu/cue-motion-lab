@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang=zh><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>六格 · 流程耗时对比</title>
+<style>
+*{box-sizing:border-box}body{--paper:#eff1ec;--fg:#142338;--muted:#566779;--line:#d6dedf;--brand:#2756dc;--white:#fff;background:var(--paper);color:var(--fg);font:15px/1.58 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif;margin:0}
+main{width:min(95%,1540px);margin:auto}.row,header,.identity,.stage-controls,.foot,.actions,.palette,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:76px;border-bottom:1px solid #ccd3d5;margin-bottom:25px}.identity{font-size:20px;font-weight:720;letter-spacing:-.04em}.identity svg{height:36px;width:36px}.small{font-size:13px;color:var(--muted)}button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer;text-align:center;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:9px 15px;font-weight:560}input,select{padding:8px 9px;border-radius:7px;min-width:0;width:100%;border:1px solid var(--line);background:#fcfcfa}select{width:auto}input[type=range]{accent-color:var(--brand);cursor:pointer;padding:0}input[type=checkbox]{width:auto;accent-color:var(--brand)}
+input[type=text]:hover,select:hover,button:hover{border-color:#90a0aa}input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #859ef9;outline-offset:2px}button:disabled{cursor:wait;opacity:.55}button.primary{background:var(--brand);color:white;border-color:transparent}button.primary:hover{background:#1c45b8}button.clear{border:none;background:transparent;color:var(--brand);font-size:14px;padding:4px}button.small{padding:7px 13px}input[aria-invalid=true]{border-color:#c03624;background:#fff2f2}
+.app{display:grid;grid-template-columns:405px minmax(0,1fr);align-items:start;gap:26px}
+aside{border:1px solid var(--line);padding:24px;background:#fff;border-radius:17px}section{min-width:0}h1,h2,p{margin:0}h1{font-size:29px;line-height:1.24;letter-spacing:-.04em}h2{font-size:20px;font-weight:670;letter-spacing:-.02em}.field{display:flex;flex-direction:column;gap:5px;font-weight:550;font-size:13px;flex:1;min-width:0}.field input{font-size:15px;font-weight:470}.field:first-child{flex:2.85}.group{margin-top:17px}.table{display:grid;grid-template-columns:minmax(91px,1.35fr) minmax(80px,1fr) minmax(80px,1fr);align-items:center;gap:8px;margin-top:13px}.table input{text-align:right;font-variant-numeric:tabular-nums;height:41px}.table input:nth-child(3n+1){text-align:left}.table .head{text-align:right;font-size:13px;color:var(--muted)}.table .head:first-child{text-align:left}.table b{text-align:right;font-size:17px;padding:4px 6px;font-variant-numeric:tabular-nums}.table b:nth-child(3n+1){text-align:left}.head input{font-size:14px;font-weight:660;text-align:right}.table b:first-child{text-align:left}.sums{color:var(--brand)}.blurb{margin:14px 0 0;padding:10px 13px;color:#274164;background:#eef4ff;border-radius:8px;font-size:14px}.blurb.bad{background:#fce2dd;color:#912c1b}.foot{margin:9px 0 17px;flex-wrap:wrap}.tag{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}.tag:before{content:"";width:7px;height:7px;background:#3b9660;border-radius:6px}
+.video{display:block;background:#fafaf8;width:100%;height:auto;border-radius:15px;border:1px solid #cfd5d3}.stage-controls{margin:15px 0 18px;padding:0 3px}.stage-controls button{min-width:83px}.stage-controls input{flex:1}.stage-controls span{font:14px Menlo,monospace;white-space:nowrap}.actions{flex-wrap:wrap;justify-content:start}.actions button{min-width:118px}.buttons button{margin-left:8px}.bar{display:flex;align-items:center;gap:8px}.palette{gap:7px}.palette button{font-size:13px;padding:6px 10px;font-weight:580}.palette button[aria-pressed=true]{color:var(--brand);background:#f5f8ff;border-color:var(--brand)}.preview-title{margin:6px 0 17px}.preview-title h2{font-size:17px}.check{margin-top:13px;display:flex;gap:6px;align-items:center;font-size:13px}.check input{height:16px;width:16px;margin:0}
+footer{border-top:1px solid #c7d0cf;margin:25px 0;padding-top:15px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}details{font-size:14px;color:var(--muted);margin-top:15px;max-width:860px}summary{cursor:pointer;justify-content:start;font-weight:640}summary:before{content:'+'}details[open] summary:before{content:'−'}details p{margin-top:9px}#notice{font-size:14px;color:var(--muted);min-height:24px;line-height:1.5}.stage-controls span{color:var(--muted)}[hidden]{display:none!important}html[lang=en] .field:first-child{flex:2.5}html[lang=en] .table{grid-template-columns:minmax(80px,1.3fr) minmax(70px,1fr) minmax(70px,1fr)}
+@media(max-width:1120px){.app{grid-template-columns:337px minmax(0,1fr);gap:18px}aside{padding:18px}.table input{font-size:14px;padding:8px}.stage-controls{gap:8px}.stage-controls span{font-size:12px}.palette button{font-size:13px;padding:4px 9px}.tag{font-size:12px}}
+@media(max-width:860px){main{width:min(92%,690px)}.app{grid-template-columns:minmax(0,1fr);gap:24px}.app section{grid-row:1}aside{padding:20px}.table input{font-size:16px}.app .preview-title{margin-top:0}header{height:66px;margin-bottom:15px}.identity{font-size:18px}.identity svg{height:29px;width:29px}.stage-controls button{min-width:60px;padding:7px 12px}.stage-controls span{font-size:11px}.stage-controls input{min-width:44px}.row.preview-title{flex-wrap:wrap}footer{flex-wrap:wrap}header .tag{display:none}.actions button{font-size:14px;min-width:0;flex:1;padding:10px}.field input{font-size:16px}.palette button{padding:5px 9px}.check{font-size:14px}.identity{gap:8px}h1{font-size:25px}.actions{gap:8px}footer{display:grid;gap:6px}.bar{gap:5px}.app #notice{font-size:13px;flex-basis:100%}}
+</style></head><body>
+<main>
+<header>
+<div class=identity><svg viewBox="0 0 40 40" aria-hidden=true><rect width=40 height=40 rx=10 fill="#2454ed"/><path d="M8 11h6v8H8zm8 0h10v8H16zm12 0h4v8h-4zM8 22h6v7H8zm8 0h5v7h-5zm7 0h4v7h-4z" fill="#deff81"/></svg><span data-z="六格 · 流程对比" data-e="Six Cells"></span></div>
+<div class=row><span class=tag data-z="数据留在本机" data-e="Your data stays on this device"></span><button class=small id=lang>EN</button></div>
+</header>
+<div class=app>
+<aside><div class=row><h1 data-z="输入两组耗时" data-e="Compare times"></h1><button id=reset class=clear data-z="恢复示例" data-e="Reset"></button></div>
+<p class="small group" data-z="同一流程、三个环节，前后使用同一单位。" data-e="Enter three time values for each run. Use the same units for both."></p>
+<div class="row group"><label class=field><span data-z="标题" data-e="Title"></span><input type=text id=caption maxlength=51></label><label class=field><span data-z="单位" data-e="Unit"></span><input id=units type=text maxlength=10></label></div>
+<div class=table id=tab>
+<div class=head data-z="环节" data-e="Stage"></div><div class=head><input id=before type=text maxlength=16 placeholder="A" aria-label="First row"></div><div class=head><input id=after type=text maxlength=16 placeholder="B" aria-label="Second row"></div>
+</div>
+<p class=blurb id=result role=status></p>
+<div class=group><label class=field><span data-z="图下注释" data-e="Footnote"></span><input type=text id=note maxlength=90></label></div>
+<label class=check><input id=demo type=checkbox checked><span data-z="标明“教学演示 / 虚构数据”" data-e="Mark values as simulated"></span></label>
+</aside>
+<section><div class="row preview-title"><h2 data-z="6 秒动画预览" data-e="6-second preview"></h2><div class=palette><button data-p=0 aria-pressed=true data-z="墨蓝" data-e="Ink"></button><button data-p=1 aria-pressed=false data-z="夜色" data-e="Night"></button><button data-p=2 aria-pressed=false data-z="暖橙" data-e="Apricot"></button></div></div>
+<canvas class=video width=1920 height=1080 id=screen aria-label="Before and after process chart"></canvas>
+<div class=stage-controls><button id=play></button><input type=range min=0 max=179 step=1 value=179 id=position aria-label="frame"><span id=stamp></span></div>
+<div class=actions><button class=primary id=export data-z="导出 MP4" data-e="Export MP4"></button><button id=still data-z="保存完整静帧" data-e="PNG still"></button><button hidden id=stop data-z="取消" data-e="Cancel"></button><span id=notice role=status></span></div>
+<details><summary data-z="怎么算，如何导出？" data-e="How do the chart and export work?"></summary><p data-z="每个数为 0 到 9999.9，最多一位小数，两组不能都为零。总耗时取三个环节之和。相对变化以前一行为基准。若基准为 0，不显示百分比。过短的色块不放数字，完整数值保留在下方图例里。" data-e="Use numbers from 0 to 9999.9 with at most one decimal. The chart adds each row. Change is measured against the first total. If it is zero the percentage is omitted. The legend keeps values visible even when a segment is tiny."></p><p data-z="视频为 1920 × 1080，30 fps，共 180 帧，无配乐。建议在新版电脑 Chrome 中使用。浏览器无法编码 H.264 时仍可保存 PNG。输入不会上传，刷新后恢复示例。" data-e="Video is 1920 × 1080, 30 fps, 180 frames with no audio. Use modern desktop Chrome. PNG export is available if H.264 encoding is unsupported. Nothing is uploaded. Refreshing resets your inputs."></p></details>
+</section></div>
+<footer><span data-z="本地绘制与编码，使用 AI 辅助编写代码" data-e="Local rendering and encoding · AI-assisted code"></span><span>Cue Motion Lab　/　2026</span></footer></main><script>
+const palettes=[
+ {bg:'#f3f4ee',ink:'#142338',sub:'#516378',line:'#c7cfd2',p:['#aac9e8','#2858e4','#d4dbdf'],v:['#142338','#fff','#142338'],panel:'#142338',win:'#cfff74',alt:'#2858e4',w:'#a8ccff'},
+ {bg:'#111b24',ink:'#f1f5ed',sub:'#a2b4c7',line:'#354552',p:['#567894','#d0fa74','#7b6de0'],v:['#fff','#15220d','#fff'],panel:'#d0fa74',win:'#122016',alt:'#d0fa74',w:'#315622'},
+ {bg:'#fff6ed',ink:'#412b27',sub:'#7d6057',line:'#dcc7ba',p:['#ffca84','#ef6732','#93c4ac'],v:['#412b27','#22130b','#24332b'],panel:'#472a20',win:'#ffcf8d',alt:'#a8421d',w:'#f7c7b0'}
+];
+function drawStory(c,t,m){
+ const theme=palettes[m.palette],e=m.english,ps=(a,b)=>e?b:a
+ let {bg,ink,sub,line,p,v,panel,win,alt,w}=theme
+ const ease=(lo,hi)=>{let x=Math.min(1,Math.max(0,(t-lo)/(hi-lo)));return x*x*x*(10+x*(-15+x*6))}
+ const show=(a,fn)=>{if(a<=0)return;c.save();c.globalAlpha=a;fn();c.restore()}
+ function b(x,y,width,height,col,r=0){
+   if(width<=0||height<=0)return;c.fillStyle=col;c.beginPath();c.roundRect(x,y,width,height,r);c.fill()
+ }
+ function txt(z,x,y,font,col=ink,weight=600,align='left',limit=900,mono=false){
+   c.textAlign=align;c.textBaseline='alphabetic'
+   c.font=weight+' '+font+'px '+(mono?'Menlo,monospace':'-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",Arial,sans-serif')
+   c.fillStyle=col;c.fillText(String(z),x,y,limit)
+ }
+ const max=Math.max(...m.sums)
+ let s0=m.sums[0],s1=m.sums[1],diff=s1-s0,positive=diff>0,neg=diff<0,pc=s0?Math.round(1000*Math.abs(diff)/s0)/10:null
+ const sign=n=>n===0?'':n>0?'+':'−',fmt=n=>(n/10).toLocaleString(e?'en-US':'zh-CN',{maximumFractionDigits:1,useGrouping:false})
+ const span=840/max;
+ c.setTransform(1.5,0,0,1.5,0,0)
+ b(0,0,1280,720,bg)
+ b(58,39,7,24,alt,2)
+ txt(ps('流程对比','PROCESS COMPARISON'),81,59,18,alt,670)
+ txt(m.demo?ps('教学演示   /   虚构数据','EXAMPLE  /  SIMULATED DATA'):ps('单位　','UNIT  ')+m.unit,1221,58,18,sub,540,'right',436)
+ b(58,87,1164,1,line)
+ txt(m.title,57,159,51,ink,730,'left',806)
+
+ let resultWord=positive?ps('总时间增加','Total time rose by'):neg?ps('总时间减少','Total time fell by'):ps('总时间没有变化','Total time is unchanged')
+ let msg=diff?resultWord+' '+fmt(Math.abs(diff))+' '+m.unit:resultWord;
+ txt(msg,60,210,26,sub,560,'left',762)
+ let q=ease(2.65,3.34);
+ show(q,()=>{
+  b(897,107+18*(1-q),323,123,panel,18)
+  let mark=pc===null?ps('新增','NEW'):pc===0&&diff!==0?'<0.1%':sign(diff)+pc.toLocaleString('en-US',{maximumFractionDigits:1})+'%'
+  txt(mark,1058,173+18*(1-q),56,win,730,'center',283);
+  txt(pc===null?ps('基准为零','Zero baseline'):(pc===0&&diff!==0?(positive?ps('总耗时增加','Increase in total time'):ps('总耗时减少','Decrease in total time')):ps('总耗时变化','Change in total time')),1058,208+18*(1-q),17,w,570,'center',277)
+ })
+ const x0=198,yStart=294,dh=126
+ for(let n=0;n<5;n++){let x=x0+n*210;b(x-0.5,269,1,265,line)}
+ for(let row=0;row<2;row++){
+    let u=ease(.12+row*.67,1.51+row*.89)
+    let y=yStart+row*dh,z=m.sums[row];
+    txt(m.rowNames[row],59,y+53,23,ink,650,'left',126)
+    const len=z*span*u
+    let cx=x0,labels=[]
+    if(len>0){
+      c.save();c.beginPath();c.roundRect(x0,y,len,86,Math.min(12,len/2));c.clip()
+      for(let idx=0;idx<3;idx++){
+        const value=m.cells[row][idx],width=span*value*u
+        if(width>0)b(cx,y,width+.5,86,p[idx]);
+        if(width>44)labels.push({idx,mid:cx+width/2,width,value})
+        cx+=width
+      }
+      c.restore()
+    }
+    show(ease(1.29+row*.89,1.64+row*.89),()=>{
+      for(let l of labels)txt(fmt(l.value),l.mid,y+54,33,v[l.idx],710,'center',l.width-14)
+      txt(fmt(z),x0+len+14,y+54,39,ink,720,'left',137)
+    })
+ }
+ for(let j=0;j<3;j++){
+   let x=61+j*389
+   b(x,574,17,17,p[j],4)
+   txt(m.labels[j],x+27,591,21,ink,620,'left',164)
+   txt(fmt(m.cells[0][j])+' → '+fmt(m.cells[1][j]),x+357,590,19,sub,540,'right',155,true)
+ }
+ b(58,627,1164,1,line)
+ txt(ps('单位　','UNIT  ')+m.unit,59,672,18,sub,510,'left',265)
+ txt(m.note,1221,671,18,sub,520,'right',804)
+}
+
+// Small, single-track, constant-frame-rate AVC writer for the review tool.
+// No timestamps, URLs, user inputs or file system paths go into the file metadata.
+const Movie=(()=>{
+ const str=t=>new TextEncoder().encode(t)
+ const be=(...n)=>new Uint8Array(n)
+ const zeros=n=>new Uint8Array(n)
+ const u16=n=>be(n>>>8,n),u32=n=>be(n>>>24,n>>>16,n>>>8,n)
+ function cat(...arrays){
+   let out=new Uint8Array(arrays.reduce((n,a)=>n+a.byteLength,0)),pos=0
+   for(let arr of arrays){out.set(arr,pos);pos+=arr.byteLength}
+   return out
+ }
+ function box(id,...p){return cat(u32(8+p.reduce((n,a)=>n+a.byteLength,0)),str(id),...p)}
+ const full=(id,flags,...p)=>box(id,u32(flags),...p)
+ function mux(chunks,desc,w,h,fps){
+    if(!chunks.length||!desc?.length||chunks[0].type!=='key')throw Error('Invalid video header')
+    const frameTicks=3000,scale=frameTicks*fps,dur=chunks.length*frameTicks;
+    const ftyp=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41'))
+    const mat=cat(u32(65536),zeros(12),u32(65536),zeros(12),u32(0x40000000))
+    const mvhd=full('mvhd',0,zeros(8),u32(scale),u32(dur),u32(65536),u16(256),zeros(10),mat,zeros(24),u32(2))
+    const tkhd=full('tkhd',7,zeros(8),u32(1),u32(0),u32(dur),zeros(8),zeros(8),mat,u32(w*65536),u32(h*65536))
+    const mdhd=full('mdhd',0,zeros(8),u32(scale),u32(dur),u16(0x55c4),u16(0))
+    const hdlr=full('hdlr',0,zeros(4),str('vide'),zeros(12),str('Video'),be(0))
+    const vmhd=full('vmhd',1,zeros(8))
+    const dinf=box('dinf',full('dref',0,u32(1),full('url ',1)))
+    const avc1=box('avc1',zeros(6),u16(1),zeros(16),u16(w),u16(h),u32(72*65536),u32(72*65536),zeros(4),u16(1),zeros(32),u16(24),u16(65535),box('avcC',desc))
+    const stsd=full('stsd',0,u32(1),avc1)
+    const stts=full('stts',0,u32(1),u32(chunks.length),u32(frameTicks))
+    const keys=chunks.flatMap((c,i)=>c.type==='key'?[u32(i+1)]:[])
+    const stss=full('stss',0,u32(keys.length),...keys)
+    const stsc=full('stsc',0,u32(1),u32(1),u32(chunks.length),u32(1))
+    const stsz=full('stsz',0,u32(0),u32(chunks.length),...chunks.map(c=>u32(c.arr.byteLength)))
+    const makeMoov=offset=>{
+      const stco=full('stco',0,u32(1),u32(offset))
+      const stbl=box('stbl',stsd,stts,stss,stsc,stsz,stco)
+      const minf=box('minf',vmhd,dinf,stbl)
+      const mdia=box('mdia',mdhd,hdlr,minf)
+      return box('moov',mvhd,box('trak',tkhd,mdia))
+    }
+    let bytes=chunks.reduce((v,c)=>v+c.arr.length,0)
+    let moov=makeMoov(ftyp.length+makeMoov(0).length+8)
+    return new Blob([ftyp,moov,u32(bytes+8),str('mdat'),...chunks.map(c=>c.arr)],{type:'video/mp4'})
+ }
+ async function encode(draw,prog,stop){
+   if(!window.VideoEncoder||!window.VideoFrame)throw Error('Codec unavailable')
+   let fps=30,frames=180,w=1920,h=1080,target=document.createElement('canvas')
+   target.width=w;target.height=h
+   const ctx=target.getContext('2d',{alpha:false,willReadFrequently:true})
+   let cfg=undefined
+   for(let accel of ['prefer-software','no-preference']){
+     const config={codec:'avc1.420028',width:w,height:h,bitrate:8000000,framerate:fps,hardwareAcceleration:accel,latencyMode:'realtime',avc:{format:'avc'}}
+     try {if((await VideoEncoder.isConfigSupported(config)).supported){cfg=config;break}}catch(err){}
+   }
+   if(!cfg)throw Error('Codec not supported')
+   let chunks=[],desc=null,fail=null
+   let encoder=new VideoEncoder({error:e=>{fail=e},output:(chunk,meta)=>{
+      if(meta.decoderConfig?.description)desc=new Uint8Array(meta.decoderConfig.description)
+      let arr=new Uint8Array(chunk.byteLength);chunk.copyTo(arr);chunks.push({arr,type:chunk.type,ts:chunk.timestamp})
+   }})
+   try{
+     encoder.configure(cfg)
+     for(let i=0;i<frames;i++){
+       if(stop())return null;if(fail)throw fail
+       draw(ctx,i/fps)
+       const a=Math.round(i*1e6/fps),b=Math.round((i+1)*1e6/fps)
+       let frame=new VideoFrame(target,{timestamp:a,duration:b-a})
+       try{encoder.encode(frame,{keyFrame:i%60===0})}finally{frame.close()}
+       if(encoder.encodeQueueSize>5||i%9===8){
+         while(!fail&&!stop()&&encoder.encodeQueueSize>4)await new Promise(ok=>setTimeout(ok,6))
+         await new Promise(ok=>setTimeout(ok,0))
+       }
+       prog(i+1,frames)
+     }
+     await encoder.flush()
+     if(fail)throw fail
+     if(chunks.length!==frames||!chunks.every((c,i)=>Math.abs(c.ts-Math.round(i*1e6/fps))<=1))throw Error('Inconsistent sample count or order')
+     return stop()?null:mux(chunks,desc,w,h,fps)
+   }finally{if(encoder.state!=='closed')encoder.close()}
+ }
+ return {encode}
+})()
+
+const $=id=>document.getElementById(id);
+let english=(new URLSearchParams(location.search).get('lang')||navigator.language||'zh').toLowerCase().startsWith('en');
+const tr=(a,b)=>english?b:a
+let data,active=false,start=0,raf=0,generating=false,canceled=false,palette=0,changed=false
+let canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false})
+for(let j=0;j<3;j++){
+ for(let [i,n] of ['lab','a','b'].entries()){
+  let el=document.createElement('input');el.id=n+j;el.type='text';el.maxLength=i?7:16
+  if(i)el.inputMode='decimal';el.setAttribute('aria-label',n+' '+(j+1));$('tab').append(el)
+ }
+}
+for(let i=0;i<3;i++){let el=document.createElement('b');el.id='sum'+i;if(i>0)el.className='sums';$('tab').append(el)}
+function applyLang(resetText){
+ document.documentElement.lang=english?'en':'zh'
+ document.title=tr('六格 · 流程耗时对比','Six Cells · Compare time')
+ document.querySelectorAll('[data-z]').forEach(el=>el.textContent=el.dataset[english?'e':'z'])
+ $('lang').textContent=tr('EN','中文');$('sum0').textContent=tr('总计','Total')
+ if(resetText){
+  const items=english?['Dispatch time per batch','min','Before','After','Pick','Wait','Check','Time per batch, measured over the same process.']:['一批货出库要多久？','分钟','试点前','试点后','拣货','交接等待','复核','每批平均用时，三项相加后比较。']
+  ;['caption','units','before','after','lab0','lab1','lab2','note'].forEach((j,k)=>$(j).value=items[k])
+ }
+}
+function reset(){
+ changed=false;applyLang(true)
+ ;[14,13,19,9,9,5].forEach((v,i)=>$((i%2?'b':'a')+Math.floor(i/2)).value=v)
+ $('demo').checked=true;setPalette(0)
+}
+function read(){
+ let x={english,palette,demo:$('demo').checked,labels:[],rowNames:[],cells:[[],[]],sums:[0,0]}
+ let valid=true
+ function label(id){let el=$(id),s=el.value.trim(),ok=!!s&&s.length<=el.maxLength;el.setAttribute('aria-invalid',String(!ok));if(!ok)valid=false;return s}
+ x.title=label('caption');x.unit=label('units');x.rowNames=[label('before'),label('after')];x.note=$('note').value.trim()
+ for(let j=0;j<3;j++){
+   x.labels.push(label('lab'+j))
+   for(let r=0;r<2;r++){
+     let el=$((r?'b':'a')+j),s=el.value.trim(),ok=/^[0-9]{1,4}(?:[.][0-9])?$/.test(s),v=ok?Math.round(Number(s)*10):0
+     if(!ok||!Number.isFinite(v))valid=false
+     el.setAttribute('aria-invalid',String(!ok));x.sums[r]+=v;x.cells[r].push(v)
+   }
+ }
+ const sums=x.sums
+ if(!valid||!Math.max(...sums)){
+  $('sum1').innerText='—';$('sum2').innerText='—';$('result').classList.add('bad')
+  $('result').innerText=valid?tr('两组耗时不能都为零。','Both totals cannot be zero.'):tr('请填写标红的字段。数值应为 0–9999.9，最多一位小数。','Check the marked fields. Enter 0–9999.9 with up to one decimal.')
+  return null
+ }
+ $('sum1').textContent=sums[0]/10;$('sum2').textContent=sums[1]/10
+ let gap=sums[1]-sums[0],st=Math.round(Math.abs(gap)*1000/sums[0])
+ let pct=sums[0]?(st===0&&gap!==0?'<0.1':String(st/10))+'%':tr('基准为零','Zero baseline')
+ let message=(gap===0?tr('总时间不变','No change'):(gap>0?tr('增加 ','Increase of '):tr('减少 ','Decrease of '))+Math.abs(gap)/10+' '+x.unit+' · '+pct)
+ $('result').classList.remove('bad');$('result').textContent=message
+ return x
+}
+function pause(){active=false;cancelAnimationFrame(raf);$('play').textContent=tr('播放','Play')}
+function render(){
+ if(data){drawStory(ctx,Number($('position').value)/30,data);$('stamp').textContent=(Number($('position').value)/30).toFixed(2)+' / 6 s'}
+ else{ctx.resetTransform();ctx.fillStyle='#e6e9e7';ctx.fillRect(0,0,1920,1080);ctx.font='550 47px Arial,sans-serif';ctx.textAlign='center';ctx.fillStyle='#445a6a';ctx.fillText(tr('请补全数据后预览','Complete the table to preview'),960,552);$('stamp').textContent='— / 6 s'}
+}
+function refresh(){
+ pause();data=read()
+ for(let id of ['export','play','still','position'])$(id).disabled=!data
+ $('position').value=179;$('notice').textContent=data?'1920 × 1080  /  30 FPS':'';render()
+}
+function setPalette(i){palette=i;document.querySelectorAll('[data-p]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.p===i)));refresh()}
+function run(now){
+ if(!active)return
+ let f=Math.min(179,Math.max(0,Math.floor((now-start)*.03)))
+ $('position').value=f;render()
+ if(f===179)pause();else raf=requestAnimationFrame(run)
+}
+function save(blob,filename){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),20000)}
+$('lang').onclick=()=>{english=!english;applyLang(!changed);refresh()}
+$('reset').onclick=reset
+$('position').oninput=()=>{pause();render()}
+$('play').onclick=()=>{if(active){pause();return}if(!data)return;active=true;let n=$('position').valueAsNumber;start=performance.now()-(n===179?0:n)*1000/30;$('play').textContent=tr('暂停','Pause');raf=requestAnimationFrame(run)}
+document.querySelectorAll('[data-p]').forEach(el=>el.onclick=()=>setPalette(+el.dataset.p))
+document.querySelectorAll('aside input').forEach(el=>el.addEventListener('input',()=>{changed=true;refresh()}))
+$('still').onclick=()=>{if(!data)return;pause();$('position').value=179;render();canvas.toBlob(b=>{if(b)save(b,'six-cells.png')})}
+$('stop').onclick=()=>canceled=true
+$('export').onclick=async()=>{
+ if(!data||generating)return;pause();canceled=false;generating=true;let m=data
+ document.querySelectorAll('input,button').forEach(el=>{if(el.id!=='stop')el.disabled=true})
+ $('stop').hidden=false;$('notice').textContent=tr('正在准备…','Preparing…')
+ try{
+   let file=await Movie.encode((c,z)=>drawStory(c,z,m),(n,N)=>{$('notice').textContent=tr('编码中 ','Encoding ')+n+' / '+N},()=>canceled)
+   if(file){save(file,'six-cells.mp4');$('notice').textContent=tr('已生成 6 秒 MP4','6-second MP4 generated')}else $('notice').textContent=tr('已取消','Cancelled')
+ }catch(err){$('notice').textContent=tr('此浏览器未能编码，请用新版桌面 Chrome 或保存 PNG。','Encoding failed. Try desktop Chrome or save a PNG.');console.warn(err.message)}
+ finally{generating=false;document.querySelectorAll('input,button').forEach(el=>el.disabled=false);$('stop').hidden=true}
+}
+reset()
+</script></body></html>

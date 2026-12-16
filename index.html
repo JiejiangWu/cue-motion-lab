@@ -37,7 +37,7 @@ html[lang=zh] h1{letter-spacing:-.04em;line-height:1.18}
 </article>
 <article><div class="movie"><video id="b" controls playsinline preload="none" aria-label="Dispatch process motion study"></video></div><div class="desc"><h2 data-en="Where did 15 minutes go?" data-zh="一批货能早 15 分钟出库吗？">Where did 15 minutes go?</h2><span class="tc">00:30</span></div>
 <p data-en="An animated operations report. Simulated warehouse data shows which part of the process changed most." data-zh="把拣货、交接、复核三步拆开，展示时间省在哪儿。流程和数据均为虚构示例。"></p>
-<div class="ctas"><a id="open2" target="_blank" rel="noopener" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><button id="skip" data-en="See the comparison at 00:20 →" data-zh="跳到 00:20 看对比 →"></button></div>
+<div class="ctas"><a id="open2" target="_blank" rel="noopener" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><a id="six" data-en="Animate six numbers →" data-zh="用六个数做动画 →"></a><button id="skip" data-en="See the comparison at 00:20 →" data-zh="跳到 00:20 看对比 →"></button></div>
 </article>
 </div>
 <div class="tools"><div><h2 data-en="SRT Shift · Offline subtitle timing" data-zh="对点 · 离线 SRT 字幕校时"></h2><p data-en="Use the built-in example or open a UTF-8 SRT file. Processing stays in your browser." data-zh="载入自带示例或自己的 UTF-8 编码字幕。文件仅在浏览器本地处理。"></p></div><div class="ctas"><a id="use" class="primary" data-en="Launch tool ↗" data-zh="立即使用 ↗"></a><a id="save" download data-en="Save offline copy ↓" data-zh="下载离线版 ↓"></a></div></div>
@@ -55,7 +55,7 @@ function setLanguage(lang){
  $('english').setAttribute('aria-pressed',String(!zh));$('chinese').setAttribute('aria-pressed',String(zh));
  document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[lang]);
  for(const [el,src,x] of [[a,'subtitles',1],[b,'dispatch',2]]){let k='reels/'+src+'-'+lang;el.pause();el.poster=k+'.jpg';el.src=k+'.mp4';el.load();$('open'+x).href=el.src}
- $('pulse').href='tools/pulse.html?lang='+lang;const u='tools/shift-'+lang+'.html';$('use').href=u;$('try1').href=u;$('save').href=u;
+ $('six').href='tools/six-cells.html?lang='+lang;$('pulse').href='tools/pulse.html?lang='+lang;const u='tools/shift-'+lang+'.html';$('use').href=u;$('try1').href=u;$('save').href=u;
  document.title=zh?'对点 · 字幕校时与数据动画':'Cue Motion Lab · Screen & data studies'
 }
 const videos=[...document.querySelectorAll('video')];videos.forEach(v=>v.addEventListener('play',()=>videos.forEach(w=>{if(v!==w)w.pause()})));
