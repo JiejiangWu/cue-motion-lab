@@ -1,6 +1,6 @@
 # Cue Motion Lab
 
-Four self-produced motion studies and three browser tools.
+Five self-produced motion studies and three browser tools.
 
 [English demo](https://JiejiangWu.github.io/cue-motion-lab/?lang=en) · [中文演示](https://JiejiangWu.github.io/cue-motion-lab/?lang=zh)
 
@@ -28,3 +28,6 @@ The additional videos show twelve overlay techniques, followed by a Mandarin bre
 [Six Cells](tools/six-cells.html?lang=en) turns two rows of three durations into a six-second, silent comparison chart. The input, calculations, and encoding stay inside the browser. Each row is summed in tenths. When the baseline is zero, the chart omits percentage change. Tiny changes are labeled below 0.1% with a separate direction marker. Use three consecutive stages measured in the same unit. Keep the example label on for simulated values.
 
 A modern desktop browser with an H.264 WebCodecs encoder can download an MP4 at 1920×1080, 30 fps. A PNG fallback is provided. Save the HTML file to use it offline. You can use your own exported charts in reports and videos.
+
+
+[Watch the vertical walkthrough](https://jiejiangwu.github.io/cue-motion-lab/?lang=en#portrait). Both edits use the actual tool, simulated timing data and a clip exported from the browser. Pointer and highlight effects are scripted. The Mandarin version uses synthetic narration. The English version uses captions and music.
