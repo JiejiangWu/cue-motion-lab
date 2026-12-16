@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cue Motion Lab · Two short studies</title>
+<meta name="description" content="Shift SRT subtitles locally. Watch a product walkthrough and an animated dispatch report in English or Chinese."><meta name="theme-color" content="#121715">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--paper:#f3f5ed;--accent:#d5fd66;--line:#39423c;--muted:#aeb9b3;--green:#142015;--bg:#121715}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif}
+body::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent)}
+main{width:min(1240px,90%);margin:auto}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button{background:transparent;border:0}nav,header,.lang,.logo,.desc,.ctas,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:85px;border-bottom:1px solid var(--line)}.logo{font-size:18px;letter-spacing:-.045em;font-weight:655}.logo img{width:32px;height:32px}
+.lang{gap:2px;background:#212b25;border:1px solid #38413c;border-radius:50px;padding:4px}.lang button{font-size:13px;padding:4px 15px;line-height:20px;border-radius:24px;font-weight:560;color:#c6cec8}.lang button[aria-pressed="true"]{background:var(--paper);color:#151e14}
+header{align-items:flex-end;margin:40px 0 28px;gap:30px}h1{font-size:clamp(30px,5.3vw,72px);line-height:1.08;letter-spacing:-.056em;font-weight:640;margin:6px 0 0}h1 i{font-style:normal;color:var(--accent)}.tag{color:var(--accent);font:500 12px/1.8 Menlo,monospace;letter-spacing:.1em;display:flex;align-items:center;gap:10px}.tag::before{content:'';display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%}
+header p{width:min(340px,35%);margin:0 0 2px;color:var(--muted);font-size:15px;line-height:1.55}.cases{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+article{min-width:0}.movie{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#27302b}video{display:block;width:100%;height:100%;object-fit:contain}.desc{margin-top:18px;align-items:baseline}
+h2{font-size:clamp(21px,2.4vw,29px);line-height:1.22;margin:0;letter-spacing:-.04em;font-weight:640}
+.tc{font:13px/1.5 Menlo,monospace;color:var(--accent);white-space:nowrap}.tc:before{content:'▶';font-size:10px;padding-right:6px}
+article p{color:var(--muted);font-size:15px;max-width:95%;margin:8px 0 0}
+.ctas{justify-content:flex-start;gap:16px;margin-top:13px;flex-wrap:wrap}
+.ctas a,.ctas button{font-size:14px;color:var(--accent);font-weight:590;padding:0}.ctas button:hover,.ctas a:hover{text-decoration:underline;text-underline-offset:4px}
+.tools{margin:38px 0 0;border-radius:15px;background:#202b24;padding:25px 29px;border:1px solid #3b4a3d;gap:25px}
+.tools h2{font-size:25px}.tools p{color:#b8c6be;margin:5px 0 0;font-size:14px}.tools .ctas{margin-top:0;flex-shrink:0}
+.ctas a.primary{display:inline-block;background:var(--accent);color:var(--green);letter-spacing:-.01em;font-weight:630;border-radius:10px;font-size:15px;padding:11px 20px}
+details{margin-top:22px}summary{color:#d8e6db;font-weight:540;cursor:pointer;font-size:15px}details p{font-size:14px;color:#b1c0b7;max-width:860px}footer{margin:30px 0;padding:18px 0;border-top:1px solid var(--line);color:#9daba3;font-size:13px;flex-wrap:wrap}
+html[lang=zh] h1{letter-spacing:-.04em;line-height:1.18}
+@media(max-width:860px){.cases{grid-template-columns:1fr;gap:35px}.tools,header{align-items:flex-start;flex-direction:column;gap:15px}header p{width:auto}header{margin:28px 0 18px}.tools{padding:20px}nav{height:74px}.desc{margin-top:14px}h1{font-size:clamp(34px,7.9vw,56px)}.tools .ctas{flex-wrap:wrap}.logo{font-size:16px;gap:7px}.logo img{width:28px;height:28px}.lang button{padding:3px 11px}article p{max-width:100%}article:last-child{padding-top:26px;border-top:1px solid var(--line)}.movie{border-radius:10px}}
+</style>
+</head><body>
+<main>
+<nav><a class="logo" href="./"><img alt="" src="mark.svg">Cue Motion Lab</a><div class="lang" role="group" aria-label="Language"><button id="english" aria-pressed="true">EN</button><button id="chinese" aria-pressed="false">中文</button></div></nav>
+<header><div><div class="tag">01–02 &nbsp; / &nbsp; MOTION STUDIES</div><h1 data-en="Two ideas in motion" data-zh="用动效讲清一个步骤">Two ideas in motion</h1></div><p data-en="Two independent, 30-second demos with original audio. Switch languages above or watch either one on mute." data-zh="两段独立制作的 30 秒概念样片，使用原创配乐。可切换中英文画面，也可静音观看。"></p></header>
+<div class="cases">
+<article><div class="movie"><video id="a" controls playsinline preload="none" aria-label="Subtitle timing product demo"></video></div><div class="desc"><h2 data-en="Fix early subtitles" data-zh="加了片头，字幕提前了">Fix early subtitles</h2><span class="tc">00:30</span></div>
+<p data-en="A real SRT utility in action. Add two seconds, check the first cue, then save a new file." data-zh="演示一款可以直接使用的校时工具。把字幕整体延后两秒，检查第一句，再另存新文件。"></p>
+<div class="ctas"><a id="open1" target="_blank" rel="noopener" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><a id="try1" data-en="Try the tool →" data-zh="打开校时工具 →"></a></div>
+</article>
+<article><div class="movie"><video id="b" controls playsinline preload="none" aria-label="Dispatch process motion study"></video></div><div class="desc"><h2 data-en="Where did 15 minutes go?" data-zh="一批货能早 15 分钟出库吗？">Where did 15 minutes go?</h2><span class="tc">00:30</span></div>
+<p data-en="An animated operations report. Simulated warehouse data shows which part of the process changed most." data-zh="把拣货、交接、复核三步拆开，展示时间省在哪儿。流程和数据均为虚构示例。"></p>
+<div class="ctas"><a id="open2" target="_blank" rel="noopener" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><button id="skip" data-en="See the comparison at 00:20 →" data-zh="跳到 00:20 看对比 →"></button></div>
+</article>
+</div>
+<div class="tools"><div><h2 data-en="SRT Shift · Offline subtitle timing" data-zh="对点 · 离线 SRT 字幕校时"></h2><p data-en="Use the built-in example or open a UTF-8 SRT file. Processing stays in your browser." data-zh="载入自带示例或自己的 UTF-8 编码字幕。文件仅在浏览器本地处理。"></p></div><div class="ctas"><a id="use" class="primary" data-en="Launch tool ↗" data-zh="立即使用 ↗"></a><a id="save" download data-en="Save offline copy ↓" data-zh="下载离线版 ↓"></a></div></div>
+<details><summary data-en="How these studies were made" data-zh="制作说明"></summary><p data-en="The first film runs the actual subtitle tool with scripted pointer movement and screen framing. The second draws each frame in Canvas from illustrative figures. Both use code-assisted animation, original synthesized music and a separate edit for each language. These are independent examples. No client work or private data is shown." data-zh="第一段演示真实工具，光标与镜头通过脚本编排。第二段用 Canvas 逐帧绘制示意数据。中英文分别制作，动画和音效由程序生成，制作过程使用了 AI 辅助。两段均为自制示例，没有采用客户材料。"></p></details>
+<footer><span>Cue Motion Lab &nbsp; / &nbsp; 2026</span><span data-en="Independent examples · No client endorsement" data-zh="自制样片 · 无客户背书"></span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),a=$('a'),b=$('b'),q=new URLSearchParams(location.search);
+function setLanguage(lang){
+ const zh=lang==='zh';document.documentElement.lang=lang;
+ $('english').setAttribute('aria-pressed',String(!zh));$('chinese').setAttribute('aria-pressed',String(zh));
+ document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[lang]);
+ for(const [el,src,x] of [[a,'subtitles',1],[b,'dispatch',2]]){let k='reels/'+src+'-'+lang;el.pause();el.poster=k+'.jpg';el.src=k+'.mp4';el.load();$('open'+x).href=el.src}
+ const u='tools/shift-'+lang+'.html';$('use').href=u;$('try1').href=u;$('save').href=u;
+ document.title=zh?'对点 · 字幕校时与数据动画':'Cue Motion Lab · Screen & data studies'
+}
+a.onplay=()=>b.pause();b.onplay=()=>a.pause();
+$('skip').onclick=()=>{b.currentTime=20;b.play().catch(()=>{});b.scrollIntoView({block:'center'})};
+$('english').onclick=()=>setLanguage('en');$('chinese').onclick=()=>setLanguage('zh');
+setLanguage((q.get('lang')||navigator.language||'en').toLowerCase().startsWith('zh')?'zh':'en')
+</script></body></html>
