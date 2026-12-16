@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cue Motion Lab · Two short studies</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cue Motion Lab · Motion studies and tools</title>
 <meta name="description" content="Shift SRT subtitles locally. Watch a product walkthrough and an animated dispatch report in English or Chinese."><meta name="theme-color" content="#121715">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <style>
@@ -22,14 +22,14 @@ article p{color:var(--muted);font-size:15px;max-width:95%;margin:8px 0 0}
 .tools{margin:38px 0 0;border-radius:15px;background:#202b24;padding:25px 29px;border:1px solid #3b4a3d;gap:25px}
 .tools h2{font-size:25px}.tools p{color:#b8c6be;margin:5px 0 0;font-size:14px}.tools .ctas{margin-top:0;flex-shrink:0}
 .ctas a.primary{display:inline-block;background:var(--accent);color:var(--green);letter-spacing:-.01em;font-weight:630;border-radius:10px;font-size:15px;padding:11px 20px}
-details{margin-top:22px}summary{color:#d8e6db;font-weight:540;cursor:pointer;font-size:15px}details p{font-size:14px;color:#b1c0b7;max-width:860px}footer{margin:30px 0;padding:18px 0;border-top:1px solid var(--line);color:#9daba3;font-size:13px;flex-wrap:wrap}
+.extra{margin:35px 0}.extra article:first-child{border:0}details{margin-top:22px}summary{color:#d8e6db;font-weight:540;cursor:pointer;font-size:15px}details p{font-size:14px;color:#b1c0b7;max-width:860px}footer{margin:30px 0;padding:18px 0;border-top:1px solid var(--line);color:#9daba3;font-size:13px;flex-wrap:wrap}
 html[lang=zh] h1{letter-spacing:-.04em;line-height:1.18}
 @media(max-width:860px){.cases{grid-template-columns:1fr;gap:35px}.tools,header{align-items:flex-start;flex-direction:column;gap:15px}header p{width:auto}header{margin:28px 0 18px}.tools{padding:20px}nav{height:74px}.desc{margin-top:14px}h1{font-size:clamp(34px,7.9vw,56px)}.tools .ctas{flex-wrap:wrap}.logo{font-size:16px;gap:7px}.logo img{width:28px;height:28px}.lang button{padding:3px 11px}article p{max-width:100%}article:last-child{padding-top:26px;border-top:1px solid var(--line)}.movie{border-radius:10px}}
 </style>
 </head><body>
 <main>
 <nav><a class="logo" href="./"><img alt="" src="mark.svg">Cue Motion Lab</a><div class="lang" role="group" aria-label="Language"><button id="english" aria-pressed="true">EN</button><button id="chinese" aria-pressed="false">中文</button></div></nav>
-<header><div><div class="tag">01–02 &nbsp; / &nbsp; MOTION STUDIES</div><h1 data-en="Two ideas in motion" data-zh="用动效讲清一个步骤">Two ideas in motion</h1></div><p data-en="Two independent, 30-second demos with original audio. Switch languages above or watch either one on mute." data-zh="两段独立制作的 30 秒概念样片，使用原创配乐。可切换中英文画面，也可静音观看。"></p></header>
+<header><div><div class="tag">MOTION STUDIES &nbsp; / &nbsp; TOOLS</div><h1 data-en="Small steps in motion" data-zh="用动效讲清一个步骤">Small steps in motion</h1></div><p data-en="Start with two 30-second films, then try the tools or see how an animation was built." data-zh="先看两支 30 秒的中英文样片，再试试字幕校时、透明动效和动画制作拆解。"></p></header>
 <div class="cases">
 <article><div class="movie"><video id="a" controls playsinline preload="none" aria-label="Subtitle timing product demo"></video></div><div class="desc"><h2 data-en="Fix early subtitles" data-zh="加了片头，字幕提前了">Fix early subtitles</h2><span class="tc">00:30</span></div>
 <p data-en="A real SRT utility in action. Add two seconds, check the first cue, then save a new file." data-zh="演示一款可以直接使用的校时工具。把字幕整体延后两秒，检查第一句，再另存新文件。"></p>
@@ -41,7 +41,11 @@ html[lang=zh] h1{letter-spacing:-.04em;line-height:1.18}
 </article>
 </div>
 <div class="tools"><div><h2 data-en="SRT Shift · Offline subtitle timing" data-zh="对点 · 离线 SRT 字幕校时"></h2><p data-en="Use the built-in example or open a UTF-8 SRT file. Processing stays in your browser." data-zh="载入自带示例或自己的 UTF-8 编码字幕。文件仅在浏览器本地处理。"></p></div><div class="ctas"><a id="use" class="primary" data-en="Launch tool ↗" data-zh="立即使用 ↗"></a><a id="save" download data-en="Save offline copy ↓" data-zh="下载离线版 ↓"></a></div></div>
-<details><summary data-en="How these studies were made" data-zh="制作说明"></summary><p data-en="The first film runs the actual subtitle tool with scripted pointer movement and screen framing. The second draws each frame in Canvas from illustrative figures. Both use code-assisted animation, original synthesized music and a separate edit for each language. These are independent examples. No client work or private data is shown." data-zh="第一段演示真实工具，光标与镜头通过脚本编排。第二段用 Canvas 逐帧绘制示意数据。中英文分别制作，动画和音效由程序生成，制作过程使用了 AI 辅助。两段均为自制示例，没有采用客户材料。"></p></details>
+<div class="cases extra">
+<article id="overlays"><div class="movie"><video id="c" controls playsinline preload="none" aria-label="Click Track motion study" poster="reels/overlays.jpg" src="reels/overlays.mp4"></video></div><div class="desc"><h2 data-en="12 cues for screen recordings" data-zh="录屏里的 12 个动作"></h2><span class="tc">00:36</span></div><p data-en="Clicks, drags, underlines and callouts on a sample interface. Set the colour and export a touch pulse as a PNG sequence." data-zh="框选、双击、拖拽、手绘圈注。在演示界面里看效果，或亲自给轻点动效换色、导出透明图片。"></p><div class="ctas"><a href="reels/overlays.mp4" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><a id="pulse" href="tools/pulse.html" data-en="Make a touch pulse →" data-zh="试用轻点动效 →"></a></div></article>
+<article id="process"><div class="movie"><video id="d" controls playsinline preload="none" aria-label="Behind the scenes in Mandarin" src="reels/making-of.mp4" poster="reels/making-of.jpg"></video></div><div class="desc"><h2 data-en="Behind the scenes · Mandarin" data-zh="一页周报，怎样变成动画？"></h2><span class="tc">01:18</span></div><p data-en="A narrated code walkthrough in Mandarin, with Chinese subtitles. The working example uses synthetic speech and simulated figures." data-zh="从一页表格开始，拆出比例尺和时间轴两处关键代码。数据为虚构，旁白为 AI 合成。"></p><div class="ctas"><a href="reels/making-of.mp4" data-en="Open MP4 ↗" data-zh="单独播放视频 ↗"></a><button id="code" data-en="See the code at 00:40 →" data-zh="跳到 00:40 看代码 →"></button></div></article>
+</div>
+<details><summary data-en="How these studies were made" data-zh="制作说明"></summary><p data-en="The first film runs the actual subtitle tool with scripted pointer movement and screen framing. The second draws each frame in Canvas from illustrative figures. Both have a separate edit for each language. The additional examples show transparent overlays and a Mandarin tutorial. The work uses AI-assisted code and scripts, original synthesized audio and synthetic narration in the tutorial. These are independent examples. No client work or private data is shown." data-zh="第一段演示真实工具，光标与镜头通过脚本编排。第二段用 Canvas 逐帧绘制示意数据。前两支提供中英文版本，第三支演示透明动效，第四支是中文制作讲解。影片使用 AI 辅助的代码、脚本及合成声音，未采用客户材料。"></p></details>
 <footer><span>Cue Motion Lab &nbsp; / &nbsp; 2026</span><span data-en="Independent examples · No client endorsement" data-zh="自制样片 · 无客户背书"></span></footer>
 </main>
 <script>
@@ -51,10 +55,11 @@ function setLanguage(lang){
  $('english').setAttribute('aria-pressed',String(!zh));$('chinese').setAttribute('aria-pressed',String(zh));
  document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=el.dataset[lang]);
  for(const [el,src,x] of [[a,'subtitles',1],[b,'dispatch',2]]){let k='reels/'+src+'-'+lang;el.pause();el.poster=k+'.jpg';el.src=k+'.mp4';el.load();$('open'+x).href=el.src}
- const u='tools/shift-'+lang+'.html';$('use').href=u;$('try1').href=u;$('save').href=u;
+ $('pulse').href='tools/pulse.html?lang='+lang;const u='tools/shift-'+lang+'.html';$('use').href=u;$('try1').href=u;$('save').href=u;
  document.title=zh?'对点 · 字幕校时与数据动画':'Cue Motion Lab · Screen & data studies'
 }
-a.onplay=()=>b.pause();b.onplay=()=>a.pause();
+const videos=[...document.querySelectorAll('video')];videos.forEach(v=>v.addEventListener('play',()=>videos.forEach(w=>{if(v!==w)w.pause()})));
+$('code').onclick=()=>{const d=$('d');d.currentTime=40;d.play().catch(()=>{});d.scrollIntoView({block:'center'})};
 $('skip').onclick=()=>{b.currentTime=20;b.play().catch(()=>{});b.scrollIntoView({block:'center'})};
 $('english').onclick=()=>setLanguage('en');$('chinese').onclick=()=>setLanguage('zh');
 setLanguage((q.get('lang')||navigator.language||'en').toLowerCase().startsWith('zh')?'zh':'en')

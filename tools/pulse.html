@@ -1,0 +1,152 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>点到 · 触屏轻点 · Touch pulse</title><style>
+*{box-sizing:border-box}body{--bg:#0b1117;--panel:#131e28;--edge:#2d3c49;--neutral:#a9b7c1;--lime:#d5ff62;color:#eef5f5;background:var(--bg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}main{width:min(1400px,93%);margin:0 auto}header,nav,.line,.colors,footer,.buttons,.time,.colors label{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:86px;border-bottom:1px solid var(--edge);margin-bottom:30px}.logo{display:flex;align-items:center;gap:14px;font-size:20px;letter-spacing:-.045em;font-weight:680}.logo svg{width:38px;height:38px}.muted{color:var(--neutral)}.small{font-size:13px}.pin{display:inline-block;margin-right:7px;background:var(--lime);width:7px;height:7px;border-radius:50%}
+button,input,select{font:inherit;cursor:pointer;accent-color:var(--lime)}button,select{color:inherit;padding:9px 15px;border-radius:9px;border:1px solid var(--edge);background:#1a2631;text-align:center;transition:background .12s}
+select option{color:inherit;background:#13202d}button:hover,select:hover{background:#273c4d}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button:disabled{opacity:.55;cursor:wait}button.hot{background:var(--lime);color:#10220b;font-weight:650;border-color:transparent}button.hot:hover{background:#e6ff9c}button.ghost{background:transparent;border:0;color:#c5d2dc;padding:0}h1{font-size:clamp(26px,3.1vw,43px);line-height:1.14;letter-spacing:-.045em;margin:8px 0 13px}p{margin:5px 0 16px}
+.content{display:grid;grid-template-columns:1fr 345px;gap:35px;align-items:start}article{min-width:0}.viewer{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:15px;background:repeating-conic-gradient(#dfe3e5 0% 25%,#f2f3f3 0% 50%) 50%/32px 32px}
+.viewer.b1{background:#fff}.viewer.b2{background:#172536}.viewer.b3{background:#74b9cd}.viewer canvas{display:block;width:100%;height:auto}.time{margin-top:18px}.time button{min-width:82px}.time input{min-width:100px;flex:1;margin:0}.time span{font:14px Menlo,monospace;min-width:71px;text-align:right}
+aside{background:var(--panel);padding:23px;border-radius:15px;border:1px solid var(--edge)}
+aside h2{font-size:18px;margin:0 0 8px}aside p{color:var(--neutral)}.colors{flex-direction:column;align-items:stretch;margin-bottom:12px}.colors label{min-height:40px;background:#192632;padding:5px 10px;border-radius:9px;gap:10px}.colors label small{margin-left:auto;color:#b9cddc;font:13px Menlo,monospace}input[type=color]{width:35px;height:32px;border:0;background:transparent;padding:0}
+.rule{border-top:1px solid var(--edge);padding-top:18px;margin-top:20px}.buttons{gap:10px;flex-wrap:wrap}aside .buttons button{width:100%}header .buttons{flex-wrap:nowrap}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0}nav button{display:flex;align-items:center;gap:9px;line-height:1.22;min-height:54px;font-size:14px;text-align:left}nav span{font:12px Menlo,monospace;color:#a4b6c8}nav button[aria-current=true]{border-color:var(--lime);background:#22331e}nav button[aria-current=true] span{color:var(--lime)}.line select{padding:7px 9px;font-size:14px}.active{color:var(--lime);font-size:13px;margin:8px 0 2px;min-height:22px}
+details{padding:18px 0;border-top:1px solid var(--edge);margin-top:15px;font-size:14px;max-width:880px}summary{cursor:pointer}footer{margin-top:18px;border-top:1px solid var(--edge);padding:20px 0 34px;font-size:13px;color:var(--neutral)}[hidden]{display:none!important}code{color:var(--lime)}
+@media(max-width:980px){.content{grid-template-columns:100%;gap:10px}nav{grid-template-columns:repeat(3,minmax(0,1fr))}header{height:68px;margin-bottom:20px}aside{padding:20px}footer{align-items:start;flex-direction:column}nav button{font-size:13px;padding:6px 10px;min-height:47px}aside .buttons button{flex:1}.colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.colors small{display:none}.logo{font-size:18px}.logo svg{width:30px;height:30px}}
+@media(max-width:580px){.line{gap:6px}.line h1{font-size:23px}.line select{max-width:41vw}header .muted{display:none}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.colors{display:flex}.colors small{display:block}.buttons button{font-size:14px}.time button{min-width:62px;padding:7px 10px}.time input{min-width:60px}.time span{font-size:12px}.time{gap:10px}}
+</style>
+<main>
+<header><div class=logo><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#d5ff62"/><path d="m9 7 3 25 6-7 5 9 6-3-4-9 8-1z" fill="#fbfff8" stroke="#142a3c" stroke-width="2"/><path d="m14 14 1 10 3-4 5-1z" fill="#365bea"/></svg>点到 &nbsp;/&nbsp; Touch Pulse</div><div class=buttons><span class="muted small"><span class=pin></span><span data-z="离线运行" data-e="Works offline"></span></span><button id=language>EN</button></div></header>
+<section class=content>
+<article><div class=line><h1 id=now></h1><select id=background aria-label="Preview background"></select></div>
+<p id=hint class=muted></p><div class=viewer id=stage><canvas width="1920" height="1080" id=surface aria-label="Transparent animation preview"></canvas></div>
+<div class=time><button id=go></button><input id=scrub type=range aria-label="Frame" min=0 max=89 step=1 value=0><span id=frames></span></div><nav hidden id=menu aria-label="Clips"></nav>
+</article>
+<aside><div class=line><h2 data-z="调整颜色" data-e="Set colours"></h2><button class="ghost small" id=reset data-z="恢复默认" data-e="Reset"></button></div>
+<p class=small data-z="背景仅供预览，导出始终保留透明通道。" data-e="The backdrop is for preview only. Exports are transparent."></p>
+<div class=colors style="display:flex;flex-direction:column"><label><span data-z="主色" data-e="Primary"></span><small></small><input aria-label="Primary" type=color value="#3b57f4"></label><label style="display:none"><span data-z="高亮" data-e="Highlight"></span><small></small><input aria-label="Highlight" type=color value="#d5ff62"></label><label style="display:none"><span data-z="强调" data-e="Accent"></span><small></small><input aria-label="Accent" type=color value="#f65239"></label></div>
+<div class="line"><span data-z="大小" data-e="Scale"></span><input type=range min=40 max=135 step=1 value=100 id=scale aria-label="Size"><span id=size>100%</span></div>
+<div class=rule><h2 data-z="导出透明素材" data-e="Export"></h2><p class=small data-z="暂停并选中一帧，或一次导出 90 张连续图片。将序列按每秒 30 帧导入剪辑软件。" data-e="Choose a still or export all 90 PNGs. Import the sequence at 30 fps in your editor."></p><div class=buttons><button id=png data-z="当前帧 PNG" data-e="Current frame · PNG"></button><button class=hot id=seq data-z="全部 90 帧 ZIP" data-e="All 90 frames · ZIP"></button><button hidden id=cancel data-z="取消" data-e="Cancel"></button></div><div class=active id=log role=status></div></div>
+</aside></section>
+<details><summary data-z="关于输出文件和透明通道" data-e="About transparent exports"></summary>
+<p data-z="每段长 3 秒，1920 × 1080。序列中从 0000 到 0089 共 90 帧。开头及结尾有意留透明帧。若查看器显示黑底，试着把文件叠到彩色画面上检查。修改颜色后请重新导出。默认情况下已暂停在关键帧。" data-e="Each clip runs for 3 seconds at 1920 × 1080. Files are numbered 0000–0089. First and last frames are transparent by design. If a preview looks black, try compositing on a coloured layer. Export again after any changes. Playback starts paused on a representative frame."></p>
+<p data-z="在电脑浏览器中打开。全部计算在本地完成，文件不会上传。页面无外部依赖。刷新页面会恢复默认值。" data-e="Open in a desktop browser. Everything runs locally. No uploads, network requests or external dependencies. Refresh to restore defaults."></p></details>
+<footer><span data-z="AI 辅助代码动画 · Cue Motion Lab" data-e="AI-assisted code animation · Cue Motion Lab"></span><span>1920 × 1080　/　30 FPS　/　RGBA PNG</span></footer></main>
+<script>
+'use strict';
+const clips = [
+ ['03-Tap','触屏轻点','Touch pulse','触屏操作，也可用作无鼠标的点击提示','For touch gestures or a cursor-free click.',21],
+];
+const cropW=1920,cropH=1080,N=90,fps=30;
+const say=(a,b,en)=>en?b:a;
+const fg='#0e2030',snow='#fffefa',ice='#c3edff',zero=Math.PI*2;
+let accent='#3b57f4',hi='#d5ff62',hot='#f65239';
+const unit=t=>Math.max(0,Math.min(1,t)),blend=(x,y,t)=>x+(y-x)*t,ramp=(v,a,b)=>unit((v-a)/(b-a)),smooth=(v,a,b)=>{let u=ramp(v,a,b);return u*u*u*(u*(u*6-15)+10)},out=(v,a,b)=>1-Math.pow(1-ramp(v,a,b),4)
+const bell=(f,c,w)=>Math.exp(-.5*((f-c)/w)**2)
+function push(c,x,y,s,fn,rot=0){c.save();c.translate(x,y);c.scale(s,s);c.rotate(rot);fn();c.restore()}
+function layer(c,a,fn){if(a<=0)return;c.save();c.globalAlpha*=unit(a);fn();c.restore()}
+function shade(c,fn){c.save();c.shadowColor='#06132545';c.shadowBlur=13;c.shadowOffsetY=5;fn();c.restore()}
+function rect(c,x,y,w,h,f,r=0,l=0){
+ if(w<=0||h<=0)return;c.beginPath();c.roundRect(x,y,w,h,r);draw(c,f,l)
+}
+function dot(c,x,y,r,f,l=0){if(r<=0)return;c.beginPath();c.arc(x,y,r,0,zero);draw(c,f,l)}
+function draw(c,f,l){if(l){c.lineWidth=l;c.strokeStyle=f;c.stroke()}else{c.fillStyle=f;c.fill()}}
+function path(c,d,f,l=0,progress=1,len=1){
+ if(progress<=0)return;
+ const line=typeof d==='string'?new Path2D(d):d;c.save();
+ if(l){c.lineWidth=l;c.strokeStyle=f;if(progress<1)c.setLineDash([Math.max(0.05,len*progress),len*2]);c.stroke(line)}
+ else{c.fillStyle=f;c.fill(line)}
+ c.restore()
+}
+function trace(c,d,a,b,L,f,w=14,base=snow){
+ if(a<=b)return;const curve=typeof d==='string'?new Path2D(d):d;
+ c.save();if(a<1||b>0){c.setLineDash([L*(a-b),L*2]);c.lineDashOffset=-L*b;}
+ if(base){c.strokeStyle=base;c.lineWidth=w+7;c.stroke(curve)}
+ c.strokeStyle=f;c.lineWidth=w;c.stroke(curve);c.restore()
+}
+function ripple(c,x,y,v,k=1,col=accent){
+ let u=ramp(v,0,23),r=blend(14,98*k,out(v,0,24))
+ if(v<0||u>=1)return
+ layer(c,1-smooth(v,7,22),()=>{
+   dot(c,x,y,r,snow,14*(1-u)+2);dot(c,x,y,r,col,9*(1-u)+1.5)
+   layer(c,.15*(1-u),()=>dot(c,x,y,r,col))
+   if(v>3){let q=out(v,3,22);dot(c,x,y,q*62*k,col,5*(1-q)+1)}
+ })
+}
+function rays(c,x,y,v,col,n=6,k=1){
+ if(v<=0||v>=23)return;
+ let a=out(v,0,17),b=smooth(v,2,21)
+ layer(c,1-smooth(v,13,22),()=>{
+   for(let j=0;j<n;j++)push(c,x,y,k,()=>{
+     let d='M '+(31+80*b)+',0 H '+(33+98*a)
+     if(a*98>b*80){path(c,d,snow,12);path(c,d,col,6)}
+   },j*zero/n+.14)
+ })
+}
+function tapPulse(c,f){
+ let a=out(f,2,18)*(1-smooth(f,53,80)),q=1-.23*bell(f,17,2.2)
+ ripple(c,0,0,f-15,1.44);ripple(c,0,0,f-20,1.15)
+ rays(c,0,0,f-16,accent,8,1.33)
+ layer(c,a,()=>{dot(c,0,0,33*q*a,fg,6);dot(c,0,0,31*q*a,snow);dot(c,0,0,23*q*a,accent);dot(c,0,0,9*q*a,snow)})
+ if(f>34)ripple(c,0,0,f-34,.66)
+}
+function overlay(c,k,f){c.save();c.lineCap="round";c.lineJoin="round";layer(c,smooth(f,0,6)*(1-smooth(f,79,89)),()=>tapPulse(c,f));c.restore()}
+
+const $=id=>document.getElementById(id),cnv=$('surface'),gc=cnv.getContext('2d',{willReadFrequently:true});
+let k=0,frame=clips[0][5],playing=false,epoch=0,english=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').toLowerCase().startsWith('zh')?false:true;
+const a=(zh,en)=>english?en:zh;
+let scale=1,busy=false,aborted=false;
+const picks=Array.from(document.querySelectorAll('input[type=color]'))
+function colour(){[accent,hi,hot]=picks.map(el=>el.value);for(let el of picks)el.parentElement.querySelector('small').innerText=el.value.toUpperCase();scale=Number($('scale').value)/100;$('size').innerText=$('scale').value+'%';render()}
+function drawFrame(c,i,f,s){c.resetTransform();c.clearRect(0,0,1920,1080);push(c,960,540,s,()=>overlay(c,i,f))}
+function render(){drawFrame(gc,k,frame,scale);$('frames').innerText=String(frame).padStart(2,'0')+' / 89';$('scrub').value=frame;$('go').innerText=playing?a('暂停','Pause'):a('播放','Play')}
+function pickPalette(){let allowed=["a","ah","a","ah","ah","ah","r","a","r","ah","ah","r"][+clips[k][0].slice(0,2)-1];picks.forEach((el,i)=>{el.parentElement.hidden=!allowed.includes("ahr"[i])})}
+function main(){pickPalette();
+ document.documentElement.lang=english?'en':'zh'
+ document.querySelectorAll('[data-z]').forEach(x=>x.innerText=english?x.dataset.e:x.dataset.z)
+ $('language').innerText=a('EN','中文')
+ let bg=$('background'),b=bg.selectedIndex;bg.innerHTML='';[a('透明格','Grid'),a('白底','White'),a('深蓝底','Navy'),a('浅蓝底','Blue')].forEach((v,n)=>bg.add(new Option(v,n)));bg.selectedIndex=Math.max(0,b)
+ $('menu').innerHTML=''
+ clips.forEach((item,i)=>{const btn=document.createElement('button'),num=document.createElement('span');num.innerText=item[0].slice(0,2);btn.append(num,document.createTextNode(item[english?2:1]));btn.setAttribute('aria-current',String(i===k));btn.onclick=()=>{k=i;frame=clips[i][5];playing=false;$('log').innerText='';main()};$('menu').append(btn)})
+ $('now').innerText=clips[k][english?2:1];$('hint').innerText=clips[k][english?4:3];colour()
+}
+function tick(ms){if(!playing)return;frame=Math.floor((ms-epoch)*.03+1e-6)%90;render();requestAnimationFrame(tick)}
+$('go').onclick=()=>{playing=!playing;if(playing){epoch=performance.now()-(frame===clips[k][5]?0:frame)*1000/30;requestAnimationFrame(tick)}render()}
+$('scrub').oninput=e=>{playing=false;frame=+e.target.value;render();$('log').innerText=''}
+$('background').onchange=e=>$('stage').className='viewer b'+e.target.value
+$('language').onclick=()=>{english=!english;$('log').innerText='';main()}
+$('reset').onclick=()=>{picks.forEach(el=>el.value=el.defaultValue);$('scale').value=100;colour()}
+for(let p of [...picks,$('scale')])p.addEventListener('input',colour)
+const crcTab=Uint32Array.from({length:256},(_,i)=>{let v=i;for(let n=0;n<8;n++)v=v&1?0xedb88320^(v>>>1):v>>>1;return v>>>0})
+function crc32(data){let c=0xffffffff;for(let b of data)c=crcTab[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zip(list){
+ let chunks=[],dir=[],pointer=0,total=0
+ function fields(spec){let n=spec.reduce((a,[b])=>a+b,0),m=new Uint8Array(n),v=new DataView(m.buffer),i=0;for(let [l,x] of spec){if(l===4)v.setUint32(i,x,true);else v.setUint16(i,x,true);i+=l}return m}
+ const d=new Date(),date=(d.getFullYear()-1980)*512+(d.getMonth()+1)*32+d.getDate(),time=d.getHours()*2048+d.getMinutes()*32+Math.floor(d.getSeconds()/2)
+ for(let {filename,data} of list){
+   const n=new TextEncoder().encode(filename),meta=[[2,20],[2,2048],[2,0],[2,time],[2,date],[4,crc32(data)],[4,data.length],[4,data.length],[2,n.length],[2,0]]
+   let head=fields([[4,0x04034b50],...meta]);chunks.push(head,n,data);
+   let central=fields([[4,0x02014b50],[2,20],...meta,[2,0],[2,0],[2,0],[4,0],[4,pointer]]);dir.push(central,n)
+   pointer+=head.length+n.length+data.length;total+=central.length+n.length
+ }
+ return new Blob([...chunks,...dir,fields([[4,0x06054b50],[2,0],[2,0],[2,list.length],[2,list.length],[4,total],[4,pointer],[2,0]])],{type:'application/zip'})
+}
+const save=(blob,name)=>{const link=document.createElement('a'),url=URL.createObjectURL(blob);link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)}
+const encode=el=>new Promise((ok,no)=>el.toBlob(b=>b?ok(b):no(Error('PNG failed')),'image/png'))
+$('png').onclick=async()=>{playing=false;render();let i=k,f=frame;const bytes=gc.getImageData(0,0,1920,1080).data;let visible=false;for(let a=3;a<bytes.length;a+=4)if(bytes[a]){visible=true;break}
+ if(!visible){$('log').innerText=a('这一帧全透明，请移动到中段','Empty frame. Scrub towards the middle.');return}
+ try{save(await encode(cnv),clips[i][0]+'_'+String(f).padStart(4,'0')+'.png');$('log').innerText=a('已生成当前帧','PNG generated')}catch(e){$('log').innerText=a('导出失败，请尝试电脑浏览器','PNG export failed. Try a desktop browser.')}}
+$('cancel').onclick=()=>{aborted=true}
+function lock(v){busy=v;document.querySelectorAll('select,input,button').forEach(el=>{if(el.id!=='cancel')el.disabled=v});$('cancel').hidden=!v}
+async function sequence(){
+ const tmp=document.createElement('canvas');tmp.width=1920;tmp.height=1080;const tc=tmp.getContext('2d');let chunks=[],stem=clips[k][0]
+ for(let f=0;f<90;f++){
+   if(aborted)return null;
+   $('log').innerText=a('生成中 ','Rendering ')+(f+1)+' / 90'
+   drawFrame(tc,k,f,scale);const data=new Uint8Array(await (await encode(tmp)).arrayBuffer())
+   chunks.push({filename:stem+'/'+stem+'_'+String(f).padStart(4,'0')+'.png',data})
+ }
+ return aborted?null:zip(chunks)
+}
+$('seq').onclick=async()=>{if(busy)return;playing=false;render();aborted=false;lock(true)
+ try{let out=await sequence();if(out){save(out,clips[k][0]+'-PNG.zip');$('log').innerText=a('已生成 90 帧 ZIP','90-frame ZIP generated')}else $('log').innerText=a('已取消','Cancelled')}
+ catch(e){$('log').innerText=a('导出失败，请换用电脑浏览器','Export failed. Try a desktop browser.')}finally{lock(false)}}
+main()
+</script></html>

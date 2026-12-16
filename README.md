@@ -15,3 +15,9 @@ It supports UTF-8 SRT files up to 10 MB and previews up to 200 cues. It exports 
 ## Motion examples
 
 The screen demonstration uses scripted pointer movement over a working utility. The dispatch study uses simulated data and vector animation. Both examples use original synthesized audio and AI-assisted code. The people and companies who watch these examples are not represented as clients.
+
+## Touch pulse and motion breakdown
+
+Use [Touch Pulse](tools/pulse.html) to set a colour, choose a frame, and export one transparent PNG or a 90-frame PNG sequence. Import the sequence at 30 frames per second. Exports are generated in your browser. First and last frames are transparent by design. The example is available for use in your own tutorials. Please do not redistribute the source tool or sell the standalone files.
+
+The additional videos show twelve overlay techniques, followed by a Mandarin breakdown of the data animation. The breakdown uses AI-assisted scripts and code, synthesized narration and simulated values.
